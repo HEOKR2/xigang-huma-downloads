@@ -1,75 +1,193 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>西港胡麻下載</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>西港胡麻養成遊戲｜邊玩邊了解西港</title>
+<meta name="description" content="一個孩子拿起手機，學習拍攝、介紹西港。12 個學期、8 種結局，邊玩遊戲邊了解西港。Windows 與 Mac 免費下載。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; margin: 0; }
-  body { font-family: "Microsoft JhengHei", "PingFang TC", sans-serif; background: #1b2340; color: #fff7ea; text-align: center; padding: 40px 20px 60px; }
-  h1 { font-size: clamp(44px, 9vw, 84px); letter-spacing: .06em; }
-  .sub { font-size: clamp(22px, 4.5vw, 34px); color: #ffd9a0; margin: 14px 0 36px; font-weight: 700; }
-  .bigbtn { display: block; max-width: 760px; margin: 0 auto; background: #ff8a2a; color: #fff; text-decoration: none;
-    font-size: clamp(34px, 7vw, 58px); font-weight: 900; padding: 34px 20px; border-radius: 24px;
-    box-shadow: 0 10px 0 #c75e10; }
-  .bigbtn:active { transform: translateY(6px); box-shadow: 0 4px 0 #c75e10; }
-  .size { font-size: 20px; color: #cdd6f4; margin-top: 18px; }
-  .steps { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; max-width: 980px; margin: 52px auto 0; }
-  .step { background: #fff7ea; color: #1b2340; border-radius: 20px; padding: 28px 22px; width: 300px; }
-  .step .n { font-size: 64px; font-weight: 900; color: #ff8a2a; line-height: 1; }
-  .step .t { font-size: 34px; font-weight: 900; margin: 10px 0 6px; }
-  .step .d { font-size: 20px; line-height: 1.5; }
-  .warn { max-width: 760px; margin: 56px auto 0; background: #fff; color: #1b2340; border-radius: 20px; padding: 32px 26px; text-align: left; }
-  .warn h2 { font-size: clamp(28px, 5vw, 40px); text-align: center; margin-bottom: 20px; }
-  .mock { background: #0a5cad; color: #fff; border-radius: 12px; padding: 28px; font-size: 22px; line-height: 1.6; }
-  .mock .ttl { font-size: 30px; font-weight: 900; }
-  .mock .hl { display: inline-block; background: #ffd23f; color: #1b2340; font-weight: 900; padding: 2px 14px; border-radius: 8px; font-size: 26px; }
-  .warn p { font-size: 24px; line-height: 1.7; margin-top: 18px; }
-  .mac { margin-top: 48px; font-size: 20px; color: #cdd6f4; }
-  .mac a { color: #ffd9a0; font-weight: 700; }
+:root{--ink:#fff7ea;--dark:#171008;--dark2:#241708;--cream:#fff7ea;--ink-dark:#2a1a08;--orange:#ff8a2a;--orange-d:#c75e10;--gold:#ffc23f;--green:#2fbf71;--green-d:#1d8a4e;--muted:#e8cfa8;--font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",-apple-system,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--dark);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+.nav{position:fixed;inset:0 0 auto 0;z-index:100;height:54px;background:rgba(23,16,8,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+.nav-inner{max-width:1180px;height:100%;margin:0 auto;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav-name{font-size:20px;font-weight:900;letter-spacing:.04em;white-space:nowrap}
+.nav-name span{color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:700}
+.nav-links a{opacity:.88;white-space:nowrap}
+.nav-links a:hover{opacity:1;color:var(--gold)}
+.nav-cta{background:var(--orange);color:#fff!important;padding:7px 18px;border-radius:980px;opacity:1!important}
+@media(max-width:640px){.nav-links a:not(.nav-cta){display:none}}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--dark)}
+.hero-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:heroCycle 24s linear infinite}
+.hero-slide:nth-child(2){animation-delay:6s}.hero-slide:nth-child(3){animation-delay:12s}.hero-slide:nth-child(4){animation-delay:18s}
+@keyframes heroCycle{0%{opacity:0;transform:scale(1.02)}4%{opacity:1}25%{opacity:1}29%{opacity:0;transform:scale(1.08)}100%{opacity:0}}
+.hero-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(23,16,8,.92) 0%,rgba(23,16,8,0) 52%),linear-gradient(to right,rgba(23,16,8,.55) 0%,rgba(23,16,8,0) 60%),linear-gradient(to bottom,rgba(23,16,8,.45) 0%,rgba(23,16,8,0) 26%)}
+.hero-content{position:relative;z-index:2;width:100%;max-width:1180px;margin:0 auto;padding:120px 24px 54px}
+.hero-kicker{display:flex;align-items:center;gap:16px;font-size:18px;font-weight:900;color:var(--gold);letter-spacing:.42em;margin-bottom:20px}
+.hero-kicker::before{content:"";width:48px;height:4px;background:var(--orange);flex-shrink:0}
+.hero-title{font-size:clamp(58px,10vw,124px);font-weight:900;line-height:1.04;letter-spacing:.03em;color:#fff;text-shadow:0 8px 40px rgba(0,0,0,.5)}
+.hero-title .offset{display:block;margin-left:1.4em;position:relative}
+.hero-title .offset::before{content:"";position:absolute;left:-1.25em;top:50%;width:.9em;height:.07em;background:var(--gold);transform:translateY(-50%)}
+.hero-title .accent{color:var(--orange)}
+.hero-sub{margin-top:26px;font-size:clamp(20px,3.4vw,30px);font-weight:700;line-height:1.55;color:var(--cream);max-width:34em;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+.hero-sub b{color:var(--gold)}
+.dl-row{display:flex;flex-wrap:wrap;gap:18px;margin-top:36px}
+.dl-btn{display:inline-flex;flex-direction:column;align-items:center;gap:2px;padding:20px 44px;border-radius:22px;color:#fff;font-weight:900;transition:transform .15s}
+.dl-btn .t{font-size:clamp(26px,4.5vw,36px);line-height:1.15}
+.dl-btn .s{font-size:15px;font-weight:700;opacity:.92}
+.dl-btn:hover{transform:translateY(-3px)}
+.dl-btn:active{transform:translateY(3px)}
+.dl-win{background:var(--orange);box-shadow:0 10px 0 var(--orange-d)}
+.dl-mac{background:var(--green);box-shadow:0 10px 0 var(--green-d)}
+.hero-note{margin-top:22px;font-size:16px;font-weight:700;color:var(--muted)}
+section{padding:96px 24px}
+.wrap{max-width:1180px;margin:0 auto}
+.sec-kicker{font-size:16px;font-weight:900;letter-spacing:.4em;color:var(--orange);margin-bottom:16px}
+.sec-title{font-size:clamp(40px,6.5vw,72px);font-weight:900;line-height:1.12;letter-spacing:.02em}
+.sec-title .accent{color:var(--orange)}
+.light{background:var(--cream);color:var(--ink-dark)}
+.light .sec-title .accent{color:var(--orange-d)}
+.feat{margin-top:56px;border-top:3px solid rgba(255,138,42,.35)}
+.feat-row{display:grid;grid-template-columns:110px 1fr;gap:24px;padding:34px 4px;border-bottom:3px solid rgba(255,138,42,.35);align-items:baseline}
+.feat-num{font-size:clamp(44px,6vw,68px);font-weight:900;color:var(--orange);line-height:1}
+.feat-row h3{font-size:clamp(28px,4.5vw,44px);font-weight:900;line-height:1.2}
+.feat-row p{margin-top:8px;font-size:clamp(17px,2.6vw,21px);font-weight:500;line-height:1.65;opacity:.85;max-width:36em}
+@media(max-width:560px){.feat-row{grid-template-columns:64px 1fr;gap:14px}}
+.gallery{margin-top:52px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.gallery figure{border-radius:20px;overflow:hidden;background:var(--dark2)}
+.gallery figure.big{grid-column:1/-1}
+.gallery img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.gallery figcaption{padding:16px 20px;font-size:19px;font-weight:900}
+.gallery figcaption span{color:var(--gold);font-weight:700;font-size:16px;margin-left:10px}
+@media(max-width:700px){.gallery{grid-template-columns:1fr}}
+.dl-cards{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:52px}
+@media(max-width:820px){.dl-cards{grid-template-columns:1fr}}
+.dl-card{background:#fff;border-radius:26px;padding:38px 32px;box-shadow:0 18px 44px rgba(120,60,0,.14)}
+.dl-card h3{font-size:34px;font-weight:900}
+.dl-card .dl-btn{width:100%;margin-top:22px}
+.steps{margin-top:30px;display:flex;flex-direction:column;gap:18px}
+.step{display:flex;gap:18px;align-items:flex-start}
+.step .n{flex-shrink:0;width:52px;height:52px;border-radius:50%;background:var(--orange);color:#fff;font-size:28px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.dl-card.mac .step .n{background:var(--green)}
+.step .t{font-size:24px;font-weight:900;line-height:1.3}
+.step .d{font-size:17px;line-height:1.6;opacity:.82;margin-top:2px}
+.warn{margin-top:28px;background:#fff3df;border:3px solid var(--gold);border-radius:18px;padding:22px 24px;font-size:18px;line-height:1.7;font-weight:500}
+.warn b{font-weight:900}
+.hl{display:inline-block;background:var(--gold);color:var(--ink-dark);font-weight:900;padding:1px 12px;border-radius:8px}
+.spec-qr{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:52px;align-items:start}
+@media(max-width:820px){.spec-qr{grid-template-columns:1fr}}
+.spec{background:var(--dark2);border-radius:26px;padding:36px 32px}
+.spec h3{font-size:30px;font-weight:900;margin-bottom:20px}
+.spec li{list-style:none;font-size:19px;line-height:1.5;padding:12px 0;border-bottom:2px solid rgba(255,194,63,.22);font-weight:500}
+.spec li:last-child{border-bottom:none}
+.spec li b{color:var(--gold);font-weight:900}
+.qr-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.qr-row figure{background:var(--cream);border-radius:22px;padding:18px;text-align:center}
+.qr-row img{border-radius:12px;width:100%}
+.qr-row figcaption{color:var(--ink-dark);font-size:19px;font-weight:900;padding-top:14px}
+footer{padding:64px 24px 72px;text-align:center;background:var(--dark)}
+footer .big{font-size:clamp(30px,5vw,48px);font-weight:900;line-height:1.3}
+footer .big span{color:var(--orange)}
+footer p{margin-top:18px;font-size:17px;color:var(--muted);font-weight:700;line-height:1.8}
 </style>
 </head>
 <body>
-  <h1>西港胡麻</h1>
-  <p class="sub">點大按鈕下載，照步驟就能玩</p>
-
-  <a class="bigbtn" href="https://github.com/HEOKR2/xigang-huma-downloads/releases/download/v7.7-windows-lazy/XigangHuma-Play.exe">⬇ 點這裡下載遊戲</a>
-  <p class="size">檔案約 30 MB，下載完是一個 XigangHuma-Play.exe</p>
-
-  <div class="steps">
-    <div class="step"><div class="n">1</div><div class="t">下載</div><div class="d">點上面橘色大按鈕</div></div>
-    <div class="step"><div class="n">2</div><div class="t">點兩下</div><div class="d">點下載好的<br>XigangHuma-Play.exe</div></div>
-    <div class="step"><div class="n">3</div><div class="t">開始玩</div><div class="d">遊戲自動開啟<br>桌面也會多一個捷徑</div></div>
-  </div>
-
-  <div class="warn">
-    <h2>跳出藍色警告怎麼辦？</h2>
-    <div class="mock">
-      <div class="ttl">Windows 已保護您的電腦</div>
-      <p>Microsoft Defender SmartScreen 防止了無法辨識的應用程式啟動。</p>
-      <p style="margin-top:14px"><span class="hl">其他資訊</span></p>
-    </div>
-    <p>這是因為遊戲還沒買微軟認證，不是病毒。<br>
-    先點 <b>「其他資訊」</b>，再點 <b>「仍要執行」</b>，遊戲就會開了。</p>
-  </div>
-
-  <h1 style="margin-top:72px">Mac 版</h1>
-  <p class="sub">拖過去就裝好，不用解壓縮</p>
-  <a class="bigbtn" style="background:#2a9d8f;box-shadow:0 10px 0 #1d6f64" href="https://github.com/HEOKR2/xigang-huma-downloads/releases/download/v7.7-mac-lazy/XigangHuma-Install.dmg">⬇ 點這裡下載 Mac 版</a>
-  <p class="size">檔案約 61 MB，下載完是一個 XigangHuma-Install.dmg（需 macOS 12 以上）</p>
-  <div class="steps">
-    <div class="step"><div class="n">1</div><div class="t">點兩下</div><div class="d">點下載好的<br>XigangHuma-Install.dmg</div></div>
-    <div class="step"><div class="n">2</div><div class="t">拖過去</div><div class="d">把左邊的遊戲<br>拖到右邊資料夾</div></div>
-    <div class="step"><div class="n">3</div><div class="t">開始玩</div><div class="d">到「應用程式」<br>點開西港胡麻</div></div>
-  </div>
-  <div class="warn">
-    <h2>Mac 說無法打開怎麼辦？</h2>
-    <div class="mock" style="background:#3a3a3c">
-      <div class="ttl">無法打開「西港胡麻」</div>
-      <p>因為無法驗證開發者。</p>
-    </div>
-    <p>這是因為遊戲還沒買蘋果認證，不是病毒。<br>
-    打開 <b>「系統設定」→「隱私權與安全性」</b>，往下滑找到西港胡麻，點 <b>「仍要開啟」</b>，再點一次「打開」就好。</p>
-  </div>
+<nav class="nav"><div class="nav-inner">
+<div class="nav-name">西港<span>胡麻</span></div>
+<div class="nav-links"><a href="#features">玩法</a><a href="#shots">遊戲畫面</a><a href="#download">安裝</a><a class="nav-cta" href="#download">免費下載</a></div>
+</div></nav>
+<header class="hero">
+<img class="hero-slide" src="img/hero.jpg" alt="慶安宮廟埕黃昏遊玩畫面">
+<img class="hero-slide" src="img/field.jpg" alt="胡麻田遊玩畫面">
+<img class="hero-slide" src="img/bridge.jpg" alt="西港大橋與曾文溪遊玩畫面">
+<img class="hero-slide" src="img/signs.jpg" alt="黃昏街道燈籠遊玩畫面">
+<div class="hero-shade"></div>
+<div class="hero-content">
+<div class="hero-kicker">西港胡麻養成遊戲</div>
+<h1 class="hero-title">拿起手機<span class="offset">拍下<span class="accent">西港</span></span></h1>
+<p class="hero-sub">一個孩子拿起手機，學習拍攝、介紹西港。<b>邊玩遊戲，邊了解西港。</b></p>
+<div class="dl-row">
+<a class="dl-btn dl-win" href="https://github.com/HEOKR2/xigang-huma-downloads/releases/download/v7.7-windows-lazy/XigangHuma-Play.exe"><span class="t">Windows 下載</span><span class="s">點兩下直接玩・30MB</span></a>
+<a class="dl-btn dl-mac" href="https://github.com/HEOKR2/xigang-huma-downloads/releases/download/v7.7-mac-lazy/XigangHuma-Install.dmg"><span class="t">Mac 下載</span><span class="s">拖過去就裝好・64MB</span></a>
+</div>
+<p class="hero-note">免費遊玩・不用解壓縮・約 10 分鐘一局</p>
+</div>
+</header>
+<section class="light" id="features"><div class="wrap">
+<div class="sec-kicker">怎麼玩</div>
+<h2 class="sec-title">12 個學期，<span class="accent">長大一次</span></h2>
+<div class="feat">
+<div class="feat-row"><div class="feat-num">12</div><div><h3>國中到高中，12 學期</h3><p>排課表、顧課業、陪阿公阿嬤。每一學期怎麼安排，都影響你長成的樣子。</p></div></div>
+<div class="feat-row"><div class="feat-num">拍</div><div><h3>拍攝、剪輯、發布</h3><p>走到胡麻田、廟埕、市場取景拍攝，挑素材剪成短影音，看留言怎麼回你。</p></div></div>
+<div class="feat-row"><div class="feat-num">8</div><div><h3>8 種結局</h3><p>胡麻產業接班人、返鄉品牌主理人、地方紀錄片導演……你的選擇決定結尾。</p></div></div>
+<div class="feat-row"><div class="feat-num">走</div><div><h3>走遍西港地標</h3><p>慶安宮、西港大橋、港明高中、西港市場、麻油工廠，還有三年一次的刈香。</p></div></div>
+</div>
+</div></section>
+<section id="shots"><div class="wrap">
+<div class="sec-kicker">遊戲畫面</div>
+<h2 class="sec-title">黃昏的西港，<span class="accent">自己走</span></h2>
+<div class="gallery">
+<figure class="big"><img src="img/hero.jpg" alt="慶安宮廟埕"><figcaption>慶安宮廟埕<span>台灣第一香的起點</span></figcaption></figure>
+<figure><img src="img/field.jpg" alt="胡麻田"><figcaption>胡麻田<span>全台九成胡麻來自西港</span></figcaption></figure>
+<figure><img src="img/market.jpg" alt="西港市場"><figcaption>西港市場<span>找素材、聽故事</span></figcaption></figure>
+<figure><img src="img/bridge.jpg" alt="西港大橋"><figcaption>西港大橋<span>曾文溪上的紅色拱橋</span></figcaption></figure>
+<figure><img src="img/signs.jpg" alt="黃昏街道"><figcaption>黃昏街道<span>燈籠亮起來的時候</span></figcaption></figure>
+<figure class="big"><img src="img/start.jpg" alt="遊戲開始的街道"><figcaption>從家門口出發<span>騎腳踏車、摸貓、坐長椅看田</span></figcaption></figure>
+</div>
+</div></section>
+<section class="light" id="download"><div class="wrap">
+<div class="sec-kicker">下載安裝</div>
+<h2 class="sec-title">三步，<span class="accent">開始玩</span></h2>
+<div class="dl-cards">
+<div class="dl-card">
+<h3>Windows 版</h3>
+<a class="dl-btn dl-win" href="https://github.com/HEOKR2/xigang-huma-downloads/releases/download/v7.7-windows-lazy/XigangHuma-Play.exe"><span class="t">點這裡下載</span><span class="s">XigangHuma-Play.exe・30MB</span></a>
+<div class="steps">
+<div class="step"><div class="n">1</div><div><div class="t">下載</div><div class="d">點上面橘色按鈕，等它下載完。</div></div></div>
+<div class="step"><div class="n">2</div><div><div class="t">點兩下</div><div class="d">點兩下下載好的檔案，不用解壓縮。</div></div></div>
+<div class="step"><div class="n">3</div><div><div class="t">開始玩</div><div class="d">遊戲會自己打開，桌面也會多一個「西港胡麻」捷徑。</div></div></div>
+</div>
+<div class="warn">跳出藍色警告「Windows 已保護您的電腦」是正常的：點 <span class="hl">其他資訊</span>，再點 <span class="hl">仍要執行</span> 就好。</div>
+</div>
+<div class="dl-card mac">
+<h3>Mac 版</h3>
+<a class="dl-btn dl-mac" href="https://github.com/HEOKR2/xigang-huma-downloads/releases/download/v7.7-mac-lazy/XigangHuma-Install.dmg"><span class="t">點這裡下載</span><span class="s">XigangHuma-Install.dmg・64MB</span></a>
+<div class="steps">
+<div class="step"><div class="n">1</div><div><div class="t">下載</div><div class="d">點上面綠色按鈕，等它下載完。</div></div></div>
+<div class="step"><div class="n">2</div><div><div class="t">拖過去</div><div class="d">點兩下下載好的檔案，把左邊的遊戲拖到右邊資料夾。</div></div></div>
+<div class="step"><div class="n">3</div><div><div class="t">開始玩</div><div class="d">到「應用程式」點開西港胡麻。</div></div></div>
+</div>
+<div class="warn">Mac 說「無法打開」是正常的：去 <span class="hl">系統設定 → 隱私權與安全性</span>，點 <span class="hl">仍要開啟</span> 就好。</div>
+</div>
+</div>
+</div></section>
+<section><div class="wrap">
+<div class="sec-kicker">系統需求與掃碼</div>
+<h2 class="sec-title">手機掃碼，<span class="accent">傳給朋友</span></h2>
+<div class="spec-qr">
+<div class="spec"><h3>系統需求</h3><ul>
+<li><b>Windows</b>　Windows 10 以上，64 位元</li>
+<li><b>Mac</b>　macOS 12 以上，Intel 與 Apple Silicon 都可</li>
+<li><b>容量</b>　約 200MB 硬碟空間</li>
+<li><b>操作</b>　鍵盤為主，滑鼠輔助；Esc 開選單</li>
+<li><b>卡頓時</b>　按 F9 降品質，F6 關反射</li>
+</ul></div>
+<div class="qr-row">
+<figure><img src="img/qr-windows.png" alt="Windows 版下載 QR Code"><figcaption>Windows 版掃碼</figcaption></figure>
+<figure><img src="img/qr-mac.png" alt="Mac 版下載 QR Code"><figcaption>Mac 版掃碼</figcaption></figure>
+</div>
+</div>
+</div></section>
+<footer>
+<div class="big">想讓西港的文化，<span>被看見</span></div>
+<p>《西港胡麻養成遊戲》v7.7<br>王郁驊與 KR 共同協作</p>
+</footer>
 </body>
 </html>
